@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti Por Guapa</title>
+
+    <style>
+        /* ------------------------------------------- */
+        /* ESTILOS GENERALES Y FONDO */
+        /* ------------------------------------------- */
+        body {
+            /* Fondo de flores (CAMBIA ESTA URL por una imagen local o una que te guste) */
+            background-image: url('https://thumbs.dreamstime.com/b/neerlandeses-un-campo-de-tulipanes-al-atardecer-filas-en-el-paisaje-con-flores-foto-para-fondo-y-307233389.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden; 
+            perspective: 1000px; 
+            font-family: Arial, sans-serif;
+        }
+
+        /* ------------------------------------------- */
+        /* EL CUBO 3D */
+        /* ------------------------------------------- */
+        .scene {
+            width: 200px;
+            height: 200px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 15s infinite linear; /* ANIMACIÓN DE GIRO AUTOMÁTICO */
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 5px solid #FFC0CB; 
+            box-shadow: 0 0 20px rgba(255, 192, 203, 0.8); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.95;
+        }
+
+        /* COLOCA TUS RUTAS DE FOTO AQUÍ: Ejemplo: url('./fotos/mi_foto_1.jpg') */
+        .front {
+            background-image: url('https://scontent.cdninstagram.com/v/t51.82787-15/581804338_17862891387527945_2770794857658946708_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&ig_cache_key=Mzc2NTkwMDc3MDg5NDczMzYwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=shua8keRSfYQ7kNvwH73OBc&_nc_oc=AdkEUbgw7_9qXDbuMVRZga6WetRbuLX0gh8TZ4s4zZ9KqL30nT2eiACeESoEIpPHVV0&_nc_ad=z-m&_nc_cid=3141&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=m-TJgEBA0gTkdnKT73yXMA&oh=00_AfidF4L9CCGk_Ge_OTzrCVMVR_qupu1M_4xmTQbFsaFQ_A&oe=692C0489');
+            transform: rotateY(0deg) translateZ(100px);
+        }
+        .back {
+            background-image: url('https://scontent.cdninstagram.com/v/t51.82787-15/583647096_17863461534527945_6910466489623767775_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ig_cache_key=Mzc2OTU1MTMxNzA0NDYxMTg4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=1z9vAUSs7ywQ7kNvwEvHbYd&_nc_oc=AdlvntUBjyMUaDB9dtuwbqEew8csl02bTenb3Y6qdbkafEboH3jxa9_UCvzjAzqqhHg&_nc_ad=z-m&_nc_cid=3141&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=aeCWuVkspJvLo3L1sxGeDQ&oh=00_AfgDQYNYnDoO8Rs1JRxJabUJi0ryC4I7OWBnkp1IFy6s5w&oe=692C085D');
+            transform: rotateY(180deg) translateZ(100px);
+        }
+        .right {
+            background-image: url('https://scontent.cdninstagram.com/v/t51.82787-15/583992404_17863462782527945_2247367344368687997_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&ig_cache_key=Mzc2OTU2NDI3NTM4ODczNjkwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExMjV4MjAwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=AyvZiRwkEIEQ7kNvwFzdIrT&_nc_oc=AdnvuyU22VRSD-MXhNy9XrrzaAx6GxtkcVzIv54sGCswiLVssv4r-k2EqxwU6YorljM&_nc_ad=z-m&_nc_cid=3141&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=gO4VD1PaCvcaiOWx01pplQ&oh=00_AfjCjXcdfv1BUfJisRWdtzetKx1fqHyGizYg_yGxJPp_vA&oe=692C2658');
+            transform: rotateY(90deg) translateZ(100px);
+        }
+        .left {
+            background-image: url('https://scontent.cdninstagram.com/v/t51.82787-15/582854865_17863463706527945_4773702200148320205_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ig_cache_key=Mzc2OTU3NDExODMyOTcwMjY5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExMjV4MjAwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=Wm8jRAACyrUQ7kNvwHAde4q&_nc_oc=AdmfPdF2pdjR1kzkcvsiPhNpbEEIKxCPYlKwoJx-9iEs3SotioCYttVnoEMLUas6WSA&_nc_ad=z-m&_nc_cid=3141&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=gO4VD1PaCvcaiOWx01pplQ&oh=00_AfgAXD_xbxe1uw9Kj_T3TQm2ACI7QGlp7s0ieB_qlTov_g&oe=692C148D');
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+        .top {
+            background-image: url('https://scontent.cdninstagram.com/v/t51.82787-15/584362625_17863461579527945_5130866522263597699_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&ig_cache_key=Mzc2OTU1MTMxNzAzNjE5MTU3MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=7PIFAH2r-nEQ7kNvwHhpLvC&_nc_oc=AdnM-vwSxLitBQMw1S_i-HjSa9gGncc3W1yIlI5XvnHxrVgrskJU70PWPiPcfB8zKjM&_nc_ad=z-m&_nc_cid=3141&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=76Shsc-D7kADKNK9_yja7g&oh=00_AfiY8wzIGBVWnGBypfW4Z9g2UE_IpDtHPpAoHOl-Coggsg&oe=692C05E9');
+            transform: rotateX(90deg) translateZ(100px);
+        }
+        .bottom {
+            background-image: url('https://scontent.cdninstagram.com/v/t51.82787-15/583770194_17863461552527945_3600023871997080602_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&ig_cache_key=Mzc2OTU1MTMxNzA0NDYyMzYxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwODB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=hSWjIrMW89EQ7kNvwFvfCOm&_nc_oc=AdmNbucAbK_n6GBeSthOyqrYJMwvKF3DHhxW0DES55k50Fyrp5fLHCdjaOCwBorrbpo&_nc_ad=z-m&_nc_cid=3141&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=76Shsc-D7kADKNK9_yja7g&oh=00_Afj7H1rklNgiRQ_1e5Ilp0yXw_seneB6MGgFPAgwqmEzMg&oe=692C25CE');
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+
+        @keyframes rotateCube {
+            from { transform: rotateY(0deg) rotateX(0deg); }
+            to { transform: rotateY(360deg) rotateX(360deg); }
+        }
+
+        /* ------------------------------------------- */
+        /* LA NOTIFICACIÓN DE ADVERTENCIA PERSONALIZADA */
+        /* ------------------------------------------- */
+        .warning-box {
+            display: none; 
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            padding: 20px;
+            background-color: #f0f0f0; 
+            border: 4px solid #FFD700; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            z-index: 1000; 
+            text-align: center;
+        }
+
+        .warning-header {
+            background-color: #FFD700; 
+            color: #333;
+            padding: 5px;
+            font-weight: bold;
+            border-radius: 4px 4px 0 0;
+            margin: -20px -20px 15px -20px; 
+        }
+
+        .warning-message {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .warning-button {
+            background-color: #FFC0CB; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .warning-button:hover {
+            background-color: #FFB3C1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <div class="cube">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+    </div>
+
+    <audio id="myAudio" src="MUSICA/From The Start (Instrumental).mp3" autoplay loop></audio>
+
+
+    <div id="warning-box" class="warning-box">
+        <div class="warning-header">⚠️ ADVERTENCIA ⚠️</div>
+        <p class="warning-message">El sistema ha detectado un nivel de **BELLEZA** extremadamente alta frente al dispositivo.
+        <p class="warning-message" style="color: #E91E63; font-size: 1.5em;" FOTO OBTENIDA , espero haya puesto su mejor sonrisa p>
+        <button class="warning-button" onclick="closeWarning()">Continuar</button>
+    </div>
+
+
+    <script>
+        
+        // Función para mostrar la caja de advertencia después de 5 segundos
+        function showWarning() {
+            const warningBox = document.getElementById('warning-box');
+            setTimeout(function() {
+                warningBox.style.display = 'block';
+            }, 1000); // 5000 milisegundos = 5 segundos
+        }
+
+        // Función para cerrar la caja de advertencia
+        function closeWarning() {
+            document.getElementById('warning-box').style.display = 'none';
+        }
+        
+        // Ejecuta la música y la advertencia al cargar la página
+        window.onload = function() {
+            const audio = document.getElementById('myAudio');
+            audio.volume = 0.3; // Volumen al 60%
+            
+            // Intentar reproducir (puede ser bloqueado por el navegador)
+            audio.play().catch(e => console.log("Audio play blocked."));
+
+            showWarning();
+        };
+    </script>
+
+</body>
+</html>
